@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fecha de consulta</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #fbf7e6;
+      color: #7a5c12;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .contenedor-consulta {
+      padding: 12px 16px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="fecha-consulta" class="contenedor-consulta">
+    Fecha de consulta: --/--/---- --:--hs
+  </div>
+
+  <script>
+    function actualizarFechaConsulta() {
+      const ahora = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const dia = pad(ahora.getDate());
+      const mes = pad(ahora.getMonth() + 1);
+      const anio = ahora.getFullYear();
+      const horas = pad(ahora.getHours());
+      const minutos = pad(ahora.getMinutes());
+
+      document.getElementById("fecha-consulta").textContent =
+        `Fecha de consulta: ${dia}/${mes}/${anio} ${horas}:${minutos}hs`;
+    }
+
+    actualizarFechaConsulta();
+    setInterval(actualizarFechaConsulta, 1000);
+  </script>
+</body>
+</html>
